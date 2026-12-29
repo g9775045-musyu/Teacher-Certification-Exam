@@ -1,0 +1,280 @@
+{
+  "_note": "매년 특강 제작 시 이 파일을 복사하여 data/2028.json 등으로 이름을 바꾸고, 아래 수치·일정·공고 사례만 최신 공식 자료로 수정하면 전체 슬라이드가 자동 업데이트됩니다.",
+  "meta": {
+    "schoolYear": 2027,
+    "academicYearLabel": "2027학년도",
+    "version": "V3.0",
+    "updatedAt": "2026-12-29",
+    "regionMain": "부산",
+    "regionsCompare": ["서울", "경남", "울산"],
+    "titleLine1": "부산 사립 중등 임용,",
+    "titleLine2": "알고 준비하면 결과가 다르다",
+    "noticeRef": "부산광역시교육청 공고 제2026-486호",
+    "targetAudience": "사범대학교 학생 (예비교사)",
+    "sourceSummary": "국가법령정보센터 · 헌법재판소 · 부산·서울·경남·울산교육청 · 국회예산정책처 공식 자료 검증 기반"
+  },
+  "coverStats": [
+    {
+      "label": "부산 사립 중등 · 고교 비중",
+      "value": "35.1% / 52.8%",
+      "color": "blue",
+      "sub": "중등 35.1% · 고교 52.8% (75/142교)"
+    },
+    {
+      "label": "2027 사립 위탁 선발",
+      "value": "112명",
+      "color": "",
+      "sub": "42개 법인 · 전체 비중 23.8%"
+    },
+    {
+      "label": "사범대 17개 학과 연계",
+      "value": "83.0%",
+      "color": "mint",
+      "sub": "93 / 112명 (국·수·생·영·체 중심)"
+    },
+    {
+      "label": "1차 필기 교육청 의무 위탁",
+      "value": "합헌 확정",
+      "color": "orange",
+      "sub": "2026.4.29. 헌재 전원재판부"
+    }
+  ],
+  "oxQuiz": [
+    {
+      "id": "q1",
+      "badge": "Q1 · 연금 기여율",
+      "question": "“공무원연금은 7%, 사학연금은 9%를 내서 사립 교사의 월 실수령액이 더 적다.”",
+      "answer": "X",
+      "explanationLead": "둘 다 기준소득월액의 9.0%로 동일합니다.",
+      "explanationBody": "과거 구제도 블로그 정보가 남은 오해이며, 국회예산정책처(2025.4.) 공식 기준 개인 기여율은 동일합니다."
+    },
+    {
+      "id": "q2",
+      "badge": "Q2 · 부산 공·사립 동시지원",
+      "question": "“부산에서 공·사립 동시지원(2지망)을 하면, 공립 1차에 떨어져도 성적만 높으면 사립 1차에 붙는다.”",
+      "answer": "X",
+      "explanationLead": "부산은 ‘사립 단독(1지망) 지원자’를 우선 합격시킵니다.",
+      "explanationBody": "서울은 통합 성적순이지만, 부산·경기는 단독 지원자로 배수를 못 채운 미달 인원만 2지망 동시지원자로 충원합니다."
+    },
+    {
+      "id": "q3",
+      "badge": "Q3 · 기간제 경력 연계",
+      "question": "“사립학교 기간제 교사로 오래 근무하면 별도 필기시험 없이 정교사로 전환될 수 있다.”",
+      "answer": "X",
+      "explanationLead": "무시험 정교사 전환은 위법입니다.",
+      "explanationBody": "기간제는 무기계약 전환 대상이 아니며 반드시 공개전형을 거쳐야 합니다. 단, 임면 보고된 기간제 경력은 정교사 임용 시 호봉 100% 인정됩니다."
+    },
+    {
+      "id": "q4",
+      "badge": "Q4 · 공·사립 이직과 연금",
+      "question": "“사립 정교사로 근무하다 나중에 공립 임용에 합격해 이직하면 기존 사학연금 기간이 사라진다.”",
+      "answer": "X",
+      "explanationLead": "직역연금 간 재직기간 합산이 가능합니다.",
+      "explanationBody": "공무원연금법·사학연금법에 따라 이직 후 합산 신청을 할 수 있으며, 공적연금 연계제도도 작동해 가입 경력이 유지됩니다."
+    }
+  ],
+  "busanMarket": {
+    "kpis": {
+      "middleSchoolShare": "35.1%",
+      "highSchoolShare": "52.8%",
+      "highSchoolRatio": "75 / 142개교 (일반고 49.5% · 특성화고 75.0%)",
+      "privateShare": "23.8%",
+      "privateRatio": "112 / 471명 (42개 법인 · 전년비 +2.8%)",
+      "publicComp": "9.5:1",
+      "privateComp": "5.2:1",
+      "compSub": "공립 일반 2,956명 vs 사립 단독 583명"
+    },
+    "trend3Years": [
+      {
+        "year": "2025학년도",
+        "pub": 540,
+        "prv": 115,
+        "total": 655,
+        "share": "17.6%",
+        "pubNote": "일반 8.4:1",
+        "prvNote": "46법인 · 단독 6.5:1"
+      },
+      {
+        "year": "2026학년도",
+        "pub": 590,
+        "prv": 109,
+        "total": 699,
+        "share": "15.6%",
+        "pubNote": "전년비 +9.3%",
+        "prvNote": "41법인 · 전년비 -5.2%"
+      },
+      {
+        "year": "2027학년도",
+        "pub": 356,
+        "prv": 112,
+        "total": 471,
+        "share": "23.8%",
+        "pubNote": "전년비 -39.7% · 일반 9.5:1",
+        "prvNote": "42법인 · 전년비 +2.8% · 단독 5.2:1"
+      }
+    ],
+    "top5Subjects": [
+      { "name": "국어", "count": 20, "corps": 18, "pct": 100 },
+      { "name": "수학", "count": 20, "corps": 17, "pct": 100 },
+      { "name": "생물", "count": 12, "corps": 12, "pct": 60 },
+      { "name": "영어", "count": 12, "corps": 10, "pct": 60 },
+      { "name": "체육", "count": 9, "corps": 8, "pct": 45 }
+    ],
+    "pnuMatchPct": "83.0%",
+    "pnuMatchText": "112명 중 93명이 사범대 17개 학과 연계 교과",
+    "pnuFootnote": "부산대 2026학년도 331명 합격 (사범대·교직·교대원 합산, 부산교육청 196명) — 최다 합격 교과(영·국·수·일사·체)와 높은 일치도",
+    "trendBadges": {
+      "pub": "공립 -39.7%",
+      "prv": "사립 +2.8%"
+    }
+  },
+  "regionComparison": [
+    {
+      "region": "부산 (메인)",
+      "isMain": true,
+      "publicSelected": 356,
+      "publicSelectedLabel": "356명",
+      "publicApplicants": "일반 2,956명",
+      "publicComp": "일반 9.5:1",
+      "publicNote": "전년(590명) 대비 -39.7%",
+      "corps": "42개 법인",
+      "selected": 112,
+      "selectedLabel": "112명",
+      "privateApplicants": "단독 583명",
+      "privateComp": "단독 5.2:1",
+      "share": "23.8% (전체 471명*)",
+      "sharePct": 23.8,
+      "entrustment": "1차만 23법인(64명) · 1+2차 일부 19법인(48명)",
+      "applicationRule": "동시지원 19법인 / 단독 23법인 · 단독(1지망) 우선 선발",
+      "multiple": "3배수 21곳 / 5배수 21곳 (50:50)",
+      "highlight": "공립 경쟁률은 4개 지역 최고(9.5:1), 사립 단독은 5.2:1로 4.3p 격차!"
+    },
+    {
+      "region": "서울 (비교)",
+      "isMain": false,
+      "publicSelected": 694,
+      "publicSelectedLabel": "694명",
+      "publicApplicants": "5,207명",
+      "publicComp": "전체 7.50:1",
+      "publicNote": "전년(1,000명) 대비 -30.6% · 실응시 6.28:1",
+      "corps": "76개 법인 (109개교)",
+      "selected": 201,
+      "selectedLabel": "201명",
+      "privateApplicants": "동시 2,792 / 복수 2,294",
+      "privateComp": "동시 38.78:1 / 복수 17.51:1",
+      "share": "22.5% (공+사립 895명)",
+      "sharePct": 22.5,
+      "entrustment": "1차 교육청 위탁 · 2차 법인 자체 전형",
+      "applicationRule": "동시지원제(32법인·72명) + 사립 복수지원제(45법인·131명**)",
+      "multiple": "법인별 3~5배수 (통합 성적순)",
+      "highlight": "통합 성적순 구조라 서울 사립 동시지원 경쟁률은 38.78:1로 초고경쟁!"
+    },
+    {
+      "region": "경남 (비교)",
+      "isMain": false,
+      "publicSelected": 501,
+      "publicSelectedLabel": "501명",
+      "publicApplicants": "3,603명 (일반 3,587명)",
+      "publicComp": "전체 7.19:1 (일반 7.76:1)",
+      "publicNote": "일반 462명 · 장애 39명",
+      "corps": "59개 법인",
+      "selected": 169,
+      "selectedLabel": "169명",
+      "privateApplicants": "707명",
+      "privateComp": "전체 4.18:1",
+      "share": "25.2% (전체 670명)",
+      "sharePct": 25.2,
+      "entrustment": "1차 위탁 59법인 · 2차까지 위탁 15법인",
+      "applicationRule": "공·사립 동시지원 운영 (동일 표시과목 1곳)",
+      "multiple": "법인별 3~5배수 기준",
+      "highlight": "사립 비중 25.2%·경쟁률 4.18:1로 부울경 중 가장 넓은 사립 문턱!"
+    },
+    {
+      "region": "울산 (비교)",
+      "isMain": false,
+      "publicSelected": 127,
+      "publicSelectedLabel": "127명",
+      "publicApplicants": "892명 (일반 885명)",
+      "publicComp": "전체 7.02:1 (일반 7.56:1)",
+      "publicNote": "일반 117명 · 장애 10명",
+      "corps": "8개 법인",
+      "selected": 22,
+      "selectedLabel": "22명",
+      "privateApplicants": "231명",
+      "privateComp": "전체 10.50:1",
+      "share": "14.8% (전체 149명)",
+      "sharePct": 14.8,
+      "entrustment": "1차 교육청 위탁 · 2차 법인 자체 전형",
+      "applicationRule": "공·사립 동시지원 제도 운영",
+      "multiple": "법인별 3~5배수 통보",
+      "highlight": "소규모 선발로 사립 경쟁률(10.5:1)이 공립(7.56:1)보다 더 높음!"
+    }
+  ],
+  "regionComparisonNote": "출처: 부산(공고 제2026-486호), 서울·경남·울산 2027학년도 공·사립 중등 임용 시행계획 및 원서접수 결과 발표(2026.9.~10.) / *부산 전체 471명에는 국립 3명 포함 / **서울 복수지원제 131명에는 국립대학법인 서울대 포함 / 울산 공립 전체 경쟁률(7.02:1)은 892÷127 산출치",
+  "lawUpdate": {
+    "badge": "2026.4.29 헌재 합헌 확정",
+    "article": "사립학교법 제53조의2 제11항 (2021.9.24. 개정 · 2022.3.25. 시행)",
+    "quote": "“초·중등 사립학교 교원 신규채용 공개전형 시 필기시험을 반드시 포함하고, 이를 시·도 교육감에게 위탁하여 실시하여야 한다.”",
+    "courtCase": "2026. 4. 29. 선고 · 2022헌마350·351 합헌"
+  },
+  "tracks": {
+    "entrustmentSplit": {
+      "leftLabel": "1차만 위탁 (23법인)",
+      "leftText": "64명 (57.1%)",
+      "leftPct": 57.1,
+      "rightLabel": "1차+2차 일부 (19법인)",
+      "rightText": "48명 (42.9%)",
+      "rightPct": 42.9
+    },
+    "simultaneousSplit": {
+      "leftLabel": "동시지원 가능 (19법인)",
+      "leftText": "49명 (43.8%)",
+      "leftPct": 43.8,
+      "rightLabel": "사립 단독 전용 (23법인)",
+      "rightText": "63명 (56.3%)",
+      "rightPct": 56.2
+    },
+    "multipleSplit": {
+      "leftLabel": "1차만 위탁 21곳",
+      "leftText": "21법인 (5배수)",
+      "leftPct": 50,
+      "rightLabel": "일부위탁 19 + 1차위탁 2곳",
+      "rightText": "21법인 (3배수)",
+      "rightPct": 50
+    }
+  },
+  "timeline": [
+    { "date": "2026. 9. 15. / 9. 30.", "title": "약식 → 본공고", "sub": "30일 전 공고 의무 준수 · 교육청 및 법인 누리집", "state": "" },
+    { "date": "2026. 10. 12.~16.", "title": "원서 접수", "sub": "edurecruit.go.kr · 한능검 심화 3급 이상 필수", "state": "" },
+    { "date": "2026. 11. 28.(토)", "title": "제1차 필기시험", "sub": "교육학(60분) · 전공A(90분) · 전공B(90분)", "state": "now" },
+    { "date": "2026. 12. 29.(화)", "title": "1차 합격 발표", "sub": "사립 3~5배수 통보 — 발표 즉시 카운트다운 시작", "state": "alert" },
+    { "date": "2027. 1월 초 ~ 21일", "title": "제2차 전형 (속도전)", "sub": "자체 2차: 1월 초·중순 조기 / 위탁: 1.14 실기 · 1.20 실연 · 1.21 면접", "state": "alert" },
+    { "date": "2027. 1월 중 ~ 2. 5.", "title": "최종 합격 발표", "sub": "자체 2차 법인 1월 중순 조기 확정 / 공립 2.5.(금)", "state": "" }
+  ],
+  "checklistItems": [
+    "1. 위탁 유형 & 2차 조기 일정",
+    "2. 1·2차 합산 비율 & 면접 배점",
+    "3. 최종 동점자 우선순위",
+    "4. 법인 산하 복수 학교 구성",
+    "5. 특수 전형 요소·첨부서식",
+    "6. 한국사 3급 & 표시과목 호환",
+    "7. 응시수수료 & 중복지원 제한"
+  ],
+  "educationOfficePolicy": {
+    "year": 2026,
+    "vision": "“다함께 미래로, 앞서가는 부산교육”",
+    "indicator": "같이 배우고, 함께 키우는 부산",
+    "tasks": [
+      { "num": "01", "title": "AI시대 인간중심 미래교육", "sub": "미래 준비 수업 혁신 · 디지털/AI 교육 강화 · 창의력을 기르는 문·예·체 교육" },
+      { "num": "02", "title": "학력·마음 함께 키우는 맞춤교육", "sub": "맞춤형 학력 신장 · 심리/정서 돌봄 강화 · 진로/진학 지원 확대" },
+      { "num": "03", "title": "교사·학생 모두 지키는 안심교육", "sub": "교권 및 교육활동보호 강화 · 교원 업무 경감 · 학생 통학 안전 강화" },
+      { "num": "04", "title": "지혜로운 인재 시민교육", "sub": "참여·실천 민주시민교육 · 지속가능한 생태/해양교육 · 글로벌 교육" }
+    ]
+  },
+  "links": {
+    "edurecruit": "https://edurecruit.go.kr",
+    "busanEdu": "https://www.pen.go.kr",
+    "schoolInfo": "https://www.schoolinfo.go.kr",
+    "maumShimpyo": "https://maum-shimpyo.kimjj0709.workers.dev/"
+  }
+}

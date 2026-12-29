@@ -1,0 +1,7 @@
+# 환경변수 및 민감 정보 커밋 방지
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

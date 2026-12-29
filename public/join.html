@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수강생 실시간 참여 — 부산 사립 중등 임용 특강</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --navy: #0F2544;
+      --blue: #1A73E8;
+      --blue-soft: #E8F1FD;
+      --orange: #FA903E;
+      --orange-deep: #C2410C;
+      --mint: #10B981;
+      --mint-deep: #047857;
+      --red: #E11D48;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 32px;
+    }
+    .topbar {
+      background: linear-gradient(135deg, var(--navy) 0%, #193A6A 100%);
+      color: #FFFFFF;
+      padding: 16px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+    }
+    .topbar-title { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; }
+    .topbar-sub { font-size: 12px; color: #CBD5E1; margin-top: 3px; display: flex; align-items: center; justify-content: space-between; }
+    .badge-live { background: rgba(16,185,129,0.22); color: #6EE7B7; border: 1px solid rgba(52,211,153,0.4); font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+    .wrap { max-width: 520px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .privacy-note {
+      background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46;
+      border-radius: 12px; padding: 10px 12px; font-size: 12px; line-height: 1.45;
+    }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: #E2E8F0; padding: 4px; border-radius: 12px; }
+    .tab-btn {
+      border: none; background: transparent; padding: 9px 4px; border-radius: 9px;
+      font-family: inherit; font-size: 12px; font-weight: 800; color: #475569; cursor: pointer;
+    }
+    .tab-btn.active { background: #FFFFFF; color: var(--navy); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .panel { display: none; flex-direction: column; gap: 12px; }
+    .panel.active { display: flex; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 15px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .card-h { font-size: 15px; font-weight: 800; color: var(--navy); }
+    .card-p { font-size: 12.8px; color: var(--muted); line-height: 1.45; }
+    .ox-item { border-top: 1px solid var(--border); padding-top: 10px; display: flex; flex-direction: column; gap: 7px; }
+    .ox-item:first-of-type { border-top: none; padding-top: 0; }
+    .ox-q { font-size: 13.5px; font-weight: 700; line-height: 1.4; }
+    .ox-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn {
+      appearance: none; border: 1.5px solid var(--border); background: #FFFFFF; color: var(--ink);
+      font-family: inherit; font-size: 14px; font-weight: 800; padding: 11px 12px; border-radius: 12px;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .btn.ox-o.selected { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
+    .btn.ox-x.selected { background: var(--red); border-color: var(--red); color: #FFFFFF; }
+    .btn.primary { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
+    .btn.primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .chk-row {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+      border: 1.5px solid var(--border); border-radius: 11px; font-size: 13.2px; font-weight: 600; cursor: pointer;
+    }
+    .chk-row input { width: 18px; height: 18px; accent-color: var(--blue); }
+    .radio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .choice-btn {
+      border: 1.5px solid var(--border); background: #F8FAFC; color: var(--ink);
+      border-radius: 11px; padding: 11px 10px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .choice-btn.selected { background: var(--blue-soft); border-color: var(--blue); color: var(--navy); }
+    textarea, input[type="text"], select {
+      width: 100%; font-family: inherit; font-size: 14px; padding: 11px 12px;
+      border: 1.5px solid #CBD5E1; border-radius: 11px; outline: none; background: #FFFFFF;
+    }
+    textarea:focus, input[type="text"]:focus, select:focus { border-color: var(--blue); }
+    .stars { display: flex; gap: 8px; justify-content: center; }
+    .star-btn {
+      width: 48px; height: 48px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: #F8FAFC; font-size: 18px; font-weight: 900; color: #475569; cursor: pointer;
+    }
+    .star-btn.selected { background: var(--orange); border-color: var(--orange-deep); color: #FFFFFF; }
+    .toast {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: #0F172A; color: #FFFFFF; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 99;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">부산 사립 중등 임용 특강 · 실시간 참여</div>
+    <div class="topbar-sub">
+      <span id="metaLabel">2027학년도 최신 자료 연동</span>
+      <span class="badge-live">● LIVE · DB 미저장</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="privacy-note">
+      <strong>익명 · 무저장 안내:</strong> 실명·학번 등 개인정보는 수집하지 않습니다. 모든 응답은 강사 화면의 <strong>메모리에서만 실시간 집계</strong>되며 서버 종료 시 자동 삭제됩니다.
+    </div>
+
+    <div class="card" id="roomCard" style="flex-direction:row; align-items:center; justify-content:space-between; gap:8px; padding:11px 13px;">
+      <div style="font-size:12.5px; font-weight:800; color:var(--navy);">입장 코드 (4자리)</div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <input type="text" id="roomCodeInput" maxlength="6" inputmode="numeric" placeholder="예: 1234" style="width:110px; padding:7px 10px; font-weight:800; text-align:center;" />
+        <span id="roomStatusPill" style="font-size:11.5px; font-weight:800; color:#64748B;">미입력</span>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="ox">OX·설문</button>
+      <button type="button" class="tab-btn" data-tab="check">급소체크</button>
+      <button type="button" class="tab-btn" data-tab="qa">질문·답변</button>
+      <button type="button" class="tab-btn" data-tab="survey">마무리</button>
+    </div>
+
+    <!-- 1. OX 퀴즈 & 지원 방향 미니 설문 -->
+    <section class="panel active" data-panel="ox">
+      <div class="card">
+        <div class="card-h">Slide 02 · 편견 깨기 OX 퀴즈</div>
+        <div class="card-p">내 생각을 O 또는 X로 눌러 보세요. 강사 화면에 실시간 비율(%)이 반영됩니다.</div>
+        <div id="oxList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">미니 설문 · 현재 나의 지원 고민은?</div>
+        <div class="radio-grid" id="trackGrid">
+          <button type="button" class="choice-btn" data-track="publicOnly">공립 단독 준비</button>
+          <button type="button" class="choice-btn" data-track="simultaneous">공·사립 동시지원</button>
+          <button type="button" class="choice-btn" data-track="privateOnly">사립 단독 집중</button>
+          <button type="button" class="choice-btn" data-track="undecided">아직 탐색 중</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 공고문 급소 7가지 체크 -->
+    <section class="panel" data-panel="check">
+      <div class="card">
+        <div class="card-h">Slide 10 · 공고문 급소 7가지 체크</div>
+        <div class="card-p">내가 <strong>놓치기 쉽거나 가장 궁금한 항목</strong>을 모두 체크 후 제출해 주세요.</div>
+        <div id="checklistForm" style="display:flex; flex-direction:column; gap:7px;"></div>
+        <button type="button" class="btn primary" id="sendChecklistBtn">선택 항목 제출하기</button>
+      </div>
+    </section>
+
+    <!-- 3. 면접 한 줄 답변 & 상시 익명 Q&A -->
+    <section class="panel" data-panel="qa">
+      <div class="card">
+        <div class="card-h">Slide 14 · 면접 기출 한 줄 키워드</div>
+        <div class="card-p">사립 면접 질문에 대해 내가 떠올린 핵심 답변 키워드를 짧게 공유해 보세요.</div>
+        <select id="noteCat">
+          <option value="지원동기·건학이념">[지원동기·건학이념]</option>
+          <option value="학교 리서치">[학교 리서치]</option>
+          <option value="교직관·소명">[교직관·소명]</option>
+          <option value="조직·행정 딜레마">[조직·행정 딜레마]</option>
+          <option value="수업·평가 전문성">[수업·평가 전문성]</option>
+          <option value="생활지도·학부모">[생활지도·학부모]</option>
+        </select>
+        <input type="text" id="noteInput" maxlength="120" placeholder="예: 순환전보 없는 장기 프로젝트, 학부모 신뢰 구축" />
+        <button type="button" class="btn primary" id="sendNoteBtn">한 줄 키워드 공유</button>
+      </div>
+
+      <div class="card">
+        <div class="card-h">상시 익명 질문함 (Q&amp;A)</div>
+        <div class="card-p">강의 중 궁금한 점을 편하게 남겨 주세요. 강사 화면의 질문함에 바로 전달됩니다.</div>
+        <textarea id="questionInput" rows="3" maxlength="240" placeholder="예: 부산 사립 기간제 경력이 타 시도 정교사 호봉에도 인정되나요?"></textarea>
+        <button type="button" class="btn primary" id="sendQuestionBtn">익명 질문 보내기</button>
+      </div>
+    </section>
+
+    <!-- 4. 마무리 만족도 설문 -->
+    <section class="panel" data-panel="survey">
+      <div class="card">
+        <div class="card-h">특강 마무리 · 1분 만족도 설문</div>
+        <div class="card-p">오늘 특강이 임용 준비에 얼마나 도움이 되었나요? (1~5점)</div>
+        <div class="stars" id="starRow">
+          <button type="button" class="star-btn" data-score="1">1</button>
+          <button type="button" class="star-btn" data-score="2">2</button>
+          <button type="button" class="star-btn" data-score="3">3</button>
+          <button type="button" class="star-btn" data-score="4">4</button>
+          <button type="button" class="star-btn" data-score="5">5</button>
+        </div>
+        <textarea id="surveyComment" rows="3" maxlength="200" placeholder="가장 도움이 된 부분이나 내년에 추가되었으면 하는 내용(선택)"></textarea>
+        <button type="button" class="btn primary" id="sendSurveyBtn">설문 제출하기</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">전송되었습니다!</div>
+
+  <script>
+    (function () {
+      // 중복 투표 방지용 익명 랜덤 토큰 (개인정보 없음, 브라우저 탭 세션에만 저장)
+      let clientToken = sessionStorage.getItem('anon_token');
+      if (!clientToken) {
+        clientToken = 't_' + Math.random().toString(36).slice(2) + '_' + Date.now();
+        sessionStorage.setItem('anon_token', clientToken);
+      }
+
+      const toast = document.getElementById('toast');
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      // 탭 전환
+      const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+      const panels = Array.from(document.querySelectorAll('.panel'));
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+          panels.forEach(p => p.classList.toggle('active', p.dataset.panel === target));
+        });
+      });
+
+      const params = new URLSearchParams(location.search);
+      const year = /^[0-9]{4}$/.test(params.get('year') || '') ? params.get('year') : '2027';
+      const roomInput = document.getElementById('roomCodeInput');
+      const roomStatus = document.getElementById('roomStatusPill');
+
+      // QR코드 링크에 ?room=XXXX가 있으면 자동 입력 및 숨김 처리
+      const urlRoom = (params.get('room') || '').trim();
+      if (urlRoom) {
+        roomInput.value = urlRoom;
+        roomStatus.textContent = 'QR 자동연결';
+        roomStatus.style.color = '#047857';
+        document.getElementById('roomCard').style.display = 'none';
+      } else {
+        roomInput.addEventListener('input', () => {
+          const val = roomInput.value.trim();
+          roomStatus.textContent = val.length >= 4 ? '입력됨' : '미입력';
+          roomStatus.style.color = val.length >= 4 ? '#1A73E8' : '#64748B';
+        });
+      }
+
+      async function postJson(url, body) {
+        const roomCode = roomInput.value.trim();
+        if (!roomCode) {
+          throw new Error('상단에 4자리 입장 코드를 먼저 입력해 주세요.');
+        }
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-room-code': roomCode
+          },
+          body: JSON.stringify({ ...body, clientToken, roomCode })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || '전송 실패');
+        return data;
+      }
+
+      // 데이터 로드 (URL year 없으면 서버의 최신 연도 자동 선택)
+      (async () => {
+        try {
+          let targetYear = /^[0-9]{4}$/.test(params.get('year') || '') ? params.get('year') : '';
+          if (!targetYear) {
+            const yrRes = await fetch('/api/years');
+            if (yrRes.ok) {
+              const yrData = await yrRes.json();
+              targetYear = yrData.latestYear || '2027';
+            } else {
+              targetYear = '2027';
+            }
+          }
+          const r = await fetch(`/data/${targetYear}.json`);
+          const data = await r.json();
+          document.getElementById('metaLabel').textContent = `${data.meta.academicYearLabel} 최신 자료 연동`;
+
+          // OX 퀴즈 렌더링 (XSS 방지를 위해 textContent 사용)
+          const oxList = document.getElementById('oxList');
+          data.oxQuiz.forEach(item => {
+            const box = document.createElement('div');
+            box.className = 'ox-item';
+
+            const qText = document.createElement('div');
+            qText.className = 'ox-q';
+            qText.textContent = `${item.badge} — ${item.question}`;
+
+            const btnRow = document.createElement('div');
+            btnRow.className = 'ox-btns';
+
+            ['O', 'X'].forEach(choice => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = `btn ox-${choice.toLowerCase()}`;
+              btn.textContent = choice;
+              btn.addEventListener('click', async () => {
+                try {
+                  await postJson('/api/vote/ox', { qId: item.id, choice });
+                  btnRow.querySelectorAll('.btn').forEach(b => b.classList.remove('selected'));
+                  btn.classList.add('selected');
+                  showToast(`${item.badge}: ${choice} 투표 완료!`);
+                } catch (err) {
+                  showToast(err.message);
+                }
+              });
+              btnRow.appendChild(btn);
+            });
+
+            box.appendChild(qText);
+            box.appendChild(btnRow);
+            oxList.appendChild(box);
+          });
+
+          // 급소 체크리스트 7개 렌더링
+          const checklistForm = document.getElementById('checklistForm');
+          data.checklistItems.forEach((label, idx) => {
+            const row = document.createElement('label');
+            row.className = 'chk-row';
+            const input = document.createElement('input');
+            input.type = 'checkbox';
+            input.value = String(idx);
+            const span = document.createElement('span');
+            span.textContent = label;
+            row.appendChild(input);
+            row.appendChild(span);
+            checklistForm.appendChild(row);
+          });
+        } catch {
+          showToast('문항 데이터를 불러오지 못했습니다.');
+        }
+      })();
+
+      // 지원 방향 미니 설문
+      const trackBtns = Array.from(document.querySelectorAll('[data-track]'));
+      trackBtns.forEach(btn => {
+        btn.addEventListener('click', async () => {
+          try {
+            await postJson('/api/vote/track', { choice: btn.dataset.track });
+            trackBtns.forEach(b => b.classList.toggle('selected', b === btn));
+            showToast('지원 방향 응답이 반영되었습니다!');
+          } catch (err) {
+            showToast(err.message);
+          }
+        });
+      });
+
+      // 급소 체크 제출
+      document.getElementById('sendChecklistBtn').addEventListener('click', async () => {
+        const indices = Array.from(document.querySelectorAll('#checklistForm input:checked')).map(el => Number(el.value));
+        try {
+          await postJson('/api/vote/checklist', { indices });
+          showToast('급소 체크 응답이 전송되었습니다!');
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
+      // 면접 한 줄 키워드 제출
+      document.getElementById('sendNoteBtn').addEventListener('click', async () => {
+        const text = document.getElementById('noteInput').value.trim();
+        const questionCat = document.getElementById('noteCat').value;
+        if (text.length < 2) { showToast('2자 이상 입력해 주세요.'); return; }
+        try {
+          await postJson('/api/interview-note', { questionCat, text });
+          document.getElementById('noteInput').value = '';
+          showToast('한 줄 키워드가 공유되었습니다!');
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
+      // 익명 Q&A 제출
+      document.getElementById('sendQuestionBtn').addEventListener('click', async () => {
+        const text = document.getElementById('questionInput').value.trim();
+        if (text.length < 3) { showToast('3자 이상 입력해 주세요.'); return; }
+        try {
+          await postJson('/api/question', { text });
+          document.getElementById('questionInput').value = '';
+          showToast('익명 질문이 강사에게 전달되었습니다!');
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
+      // 마무리 만족도 설문
+      let selectedScore = 0;
+      const starBtns = Array.from(document.querySelectorAll('.star-btn'));
+      starBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedScore = Number(btn.dataset.score);
+          starBtns.forEach(b => b.classList.toggle('selected', Number(b.dataset.score) <= selectedScore));
+        });
+      });
+
+      document.getElementById('sendSurveyBtn').addEventListener('click', async () => {
+        if (!selectedScore) { showToast('만족도 점수(1~5)를 먼저 선택해 주세요.'); return; }
+        const comment = document.getElementById('surveyComment').value.trim();
+        try {
+          await postJson('/api/survey', { rating: selectedScore, comment });
+          document.getElementById('sendSurveyBtn').disabled = true;
+          document.getElementById('sendSurveyBtn').textContent = '제출 완료 · 감사합니다!';
+          showToast('소중한 응답 감사합니다!');
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

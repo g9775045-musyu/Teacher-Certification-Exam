@@ -1,0 +1,15 @@
+{
+  "name": "teacher-certification-exam-lecture",
+  "version": "3.0.0",
+  "description": "부산 사립 중등 임용 특강(서울·경남·울산 공·사립 비교 + 매년 업데이트 + DB 없는 실시간 참여)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "new-year": "node scripts/create-year.js",
+    "validate": "node scripts/validate-data.js",
+    "publish": "node scripts/publish.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

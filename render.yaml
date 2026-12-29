@@ -1,0 +1,18 @@
+# Render.com 무료 상시 배포 블루프린트 (DB 없음 · 인메모리 실시간 집계)
+# GitHub 저장소 연결 후 Render 대시보드에서 Blueprint로 배포하면 HTTPS 링크가 자동 발급됩니다.
+services:
+  - type: web
+    name: teacher-certification-exam-lecture
+    runtime: node
+    plan: free
+    buildCommand: npm run validate
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # 아래 두 값은 Render 대시보드 Environment 탭에서 강사님만 아는 숫자로 설정하세요.
+      # 비워두면 서버 재시작 시 콘솔 로그에 랜덤 4자리 숫자가 출력됩니다.
+      - key: ADMIN_PIN
+        sync: false
+      - key: ROOM_CODE
+        sync: false
